@@ -39,7 +39,7 @@ export function LandingScreen({
             <div className="flex flex-wrap items-center gap-2 text-xs text-[#F2ECE1]/85 font-medium">
               <span>Tech4Bharat: GAVS Hackathon 2026</span>
               <span aria-hidden="true">·</span>
-              <span>Gadwal & Narayanpet Clusters</span>
+              <span>Gadwal, Narayanpet, Pochampally & Mangalgiri Clusters</span>
               <span aria-hidden="true">·</span>
               <SimulatedTag label="SIMULATED PROTOTYPE" />
             </div>

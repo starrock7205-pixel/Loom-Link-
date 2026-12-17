@@ -94,7 +94,7 @@ export function EvidenceVaultScreen({
           <div className="flex items-center gap-2 font-semibold">
             <CheckCircle2 className="w-5 h-5 shrink-0" aria-hidden="true" />
             <span>
-              Yarn bill & loom photo uploaded! Material & Labour are now VERIFIED, while GI Gadwal remains truthfully PENDING.
+              Yarn bill & loom photo uploaded! Material & Labour are now VERIFIED, while GI {product.cluster} remains truthfully PENDING.
             </span>
           </div>
           <Button size="sm" variant="primary" onClick={() => onNavigate('pricing')}>

@@ -232,7 +232,7 @@ export function NegotiationConsoleScreen({
                 </span>
               </div>
               <p className="text-xs text-[#1F6E43]">
-                Order routed to Srinivas at Gadwal JanAI Café Kiosk #04 for QC, packaging & payout.
+                Order routed to Srinivas at the local JanAI Café for QC, packaging & payout.
               </p>
               <div className="flex flex-wrap gap-2">
                 <Button size="sm" variant="primary" onClick={() => onNavigate('janai')}>

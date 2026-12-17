@@ -367,7 +367,7 @@ export function VoiceIntakeWizardScreen({
                 GI claim blocked: cluster evidence missing.
               </p>
               <p className="mt-0.5">
-                Zero-hallucination guard prevents publishing a GI Gadwal badge without Cooperative ID or GI Certificate.
+                Zero-hallucination guard prevents publishing a GI badge without Cooperative ID or GI Certificate.
               </p>
             </div>
           </div>

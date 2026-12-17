@@ -155,7 +155,7 @@ export function PublicationGateScreen({
             <li className="flex items-start gap-2">
               <CheckCircle2 className="w-4 h-4 text-[#1F6E43] mt-0.5 shrink-0" aria-hidden="true" />
               <span>
-                Artisan name and Gadwal village displayed with consent.
+                Artisan name and {product.cluster} village displayed with consent.
               </span>
             </li>
           </ul>
