@@ -2,6 +2,12 @@ export type UserRole = 'artisan' | 'handler' | 'operator' | 'buyer' | 'judge';
 
 export type LanguageCode = 'te' | 'hi' | 'kn' | 'en';
 
+export type HandloomCluster =
+  | 'Gadwal'
+  | 'Narayanpet'
+  | 'Pochampally'
+  | 'Mangalgiri';
+
 export type ScreenId =
   | 'landing'
   | 'artisan'
@@ -102,7 +108,7 @@ export interface RealizationReceiptMath {
 export interface HandloomProduct {
   id: string;
   title: string;
-  cluster: 'Gadwal' | 'Narayanpet';
+  cluster: HandloomCluster;
   craftType: string;
   materialSummary: string;
   artisanName: string;
@@ -189,7 +195,7 @@ export interface ParsedVoiceResult {
   transcript: string;
   languageDetected: LanguageCode;
   craft: string;
-  cluster: 'Gadwal' | 'Narayanpet';
+  cluster: HandloomCluster;
   material: string;
   workers: number;
   days: number;

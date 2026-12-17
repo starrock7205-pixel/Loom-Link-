@@ -206,7 +206,7 @@ export function AppShell({
               ) : (
                 <>
                   <Wifi className="w-3.5 h-3.5 text-[#1F6E43] shrink-0" aria-hidden="true" />
-                  <span>2G/3G Sync Ready</span>
+                  <span>Local-First Mode</span>
                 </>
               )}
             </button>
@@ -228,7 +228,7 @@ export function AppShell({
             {(
               [
                 ['landing', 'Start'],
-                ['voice', '1–2. Telugu Voice & GI'],
+                ['voice', '1–2. Voice & GI'],
                 ['evidence', '3. Yarn & Loom Proof'],
                 ['pricing', '4. Fair Price'],
                 ['publish', '5. Voice-PIN'],
@@ -260,7 +260,7 @@ export function AppShell({
           role="alert"
           className="bg-[#FEF4E6] border-b border-[#9A5B13]/25 px-4 py-2.5 text-center text-xs sm:text-sm font-semibold text-[#5D3609] no-print"
         >
-          {t.offlineSaved} Changes are queued locally and will sync automatically when 3G/4G returns.
+          {t.offlineSaved} This prototype keeps changes on this device; no network sync is configured.
         </div>
       )}
 
@@ -268,6 +268,10 @@ export function AppShell({
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 pb-24 md:pb-12">
         {children}
       </main>
+
+      <footer className="border-t border-[#1E2A4A]/10 bg-[#F2ECE1]/70 px-4 py-4 text-center text-xs text-[#565B69]">
+        LoomLink demo data stays in this browser. Production WhatsApp and payment rails require server-side APIs.
+      </footer>
 
       {/* Mobile Thumb Bottom Navigation Bar (56px height -> with 56px top bar = 112px / 844px = 13.2% <= 15% sticky cap) */}
       <nav

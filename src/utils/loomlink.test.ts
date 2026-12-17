@@ -63,6 +63,28 @@ test('Voice parser extracts Gadwal attributes from Lakshmi Telugu code-mixed tra
   assert.equal(parsed.giClaimed, true);
 });
 
+test('Voice parser recognizes Pochampally Ikat and Mangalgiri demo presets', () => {
+  const pochampally = parseVoiceTranscript(
+    'Pochampally Ikat saree, cotton silk double ikat, 1 worker 12 days, yarn cost ₹4,800.',
+    'en'
+  );
+  assert.equal(pochampally.cluster, 'Pochampally');
+  assert.equal(pochampally.craft, 'Pochampally Ikat saree');
+  assert.equal(pochampally.workers, 1);
+  assert.equal(pochampally.days, 12);
+  assert.equal(pochampally.yarnCost, 4800);
+
+  const mangalgiri = parseVoiceTranscript(
+    'Mangalgiri cotton saree, cotton body and zari border, 2 workers 6 days, yarn cost ₹2,100.',
+    'en'
+  );
+  assert.equal(mangalgiri.cluster, 'Mangalgiri');
+  assert.equal(mangalgiri.craft, 'Mangalgiri cotton saree');
+  assert.equal(mangalgiri.workers, 2);
+  assert.equal(mangalgiri.days, 6);
+  assert.equal(mangalgiri.yarnCost, 2100);
+});
+
 test('Zero-hallucination claim validator keeps GI PENDING when only yarn bill & loom photo exist', () => {
   const initialClaims: ProductClaim[] = [
     {

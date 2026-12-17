@@ -21,7 +21,9 @@ export function MarketplaceScreen({
   onSelectProduct,
   onNavigate,
 }: MarketplaceScreenProps) {
-  const [clusterFilter, setClusterFilter] = useState<'ALL' | 'Gadwal' | 'Narayanpet'>('ALL');
+  const [clusterFilter, setClusterFilter] = useState<
+    'ALL' | 'Gadwal' | 'Narayanpet' | 'Pochampally' | 'Mangalgiri'
+  >('ALL');
 
   const filtered = products.filter((p) =>
     clusterFilter === 'ALL' ? true : p.cluster === clusterFilter
@@ -48,7 +50,7 @@ export function MarketplaceScreen({
           aria-label="Filter by cluster"
           className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#F2ECE1] border border-[#1E2A4A]/12 self-start"
         >
-          {(['ALL', 'Gadwal', 'Narayanpet'] as const).map((cluster) => (
+          {(['ALL', 'Gadwal', 'Narayanpet', 'Pochampally', 'Mangalgiri'] as const).map((cluster) => (
             <button
               key={cluster}
               type="button"

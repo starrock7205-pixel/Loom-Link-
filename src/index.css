@@ -18,7 +18,6 @@
     background-color: var(--ivory-canvas);
     color: var(--ink-primary);
     font-family:
-      "Plus Jakarta Sans",
       "Noto Sans Telugu",
       "Noto Sans Devanagari",
       "Noto Sans Kannada",
@@ -39,7 +38,6 @@
   h3,
   .font-display {
     font-family:
-      "Fraunces",
       "Noto Sans Telugu",
       "Noto Sans Devanagari",
       "Noto Sans Kannada",
@@ -49,7 +47,7 @@
   }
 
   .font-mono-num {
-    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    font-family: ui-monospace, SFMono-Regular, monospace;
     font-variant-numeric: tabular-nums;
   }
 }

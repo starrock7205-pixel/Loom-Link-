@@ -1,10 +1,8 @@
 {
   "name": "LoomLink",
-  "description": "Voice-first, zero-hallucination agentic commerce platform for rural Indian handloom weavers in Gadwal and Narayanpet.",
+  "description": "Voice-first, zero-hallucination agentic commerce platform for rural Indian handloom weavers, running locally in the browser.",
   "requestFramePermissions": [
     "microphone"
   ],
-  "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
-  ]
+  "majorCapabilities": ["LOCAL_DETERMINISTIC_COMMERCE_ENGINE"]
 }

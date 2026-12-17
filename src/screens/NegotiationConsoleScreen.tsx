@@ -60,6 +60,7 @@ export function NegotiationConsoleScreen({
   );
   const [pinOpen, setPinOpen] = useState(false);
   const isArtisan = canApproveCriticalAction(role);
+  const counterMeetsFloor = counterDraft >= pricing.artisanFloorPrice;
 
   useEffect(() => {
     setCounterDraft(offer.counterOfferPerUnit || evaluation.recommendedCounter);
@@ -113,7 +114,7 @@ export function NegotiationConsoleScreen({
             <div className="p-3.5 rounded-xl bg-[#FAF7F2] border border-[#1E2A4A]/10">
               <p className="text-xs text-[#565B69]">Quantity Requested</p>
               <p className="text-xl font-mono-num font-bold text-[#1E2A4A] mt-0.5">
-                {offer.quantity} Gadwal Sarees
+                {offer.quantity} {product.craftType}
               </p>
             </div>
             <div className="p-3.5 rounded-xl bg-[#FAF7F2] border border-[#1E2A4A]/10">
@@ -213,6 +214,12 @@ export function NegotiationConsoleScreen({
                 ₹{(counterDraft * offer.quantity).toLocaleString('en-IN')}
               </strong>
             </p>
+            {!counterMeetsFloor && (
+              <p role="alert" className="text-xs font-semibold text-[#B42318]">
+                Counteroffer is below the protected artisan floor of ₹
+                {pricing.artisanFloorPrice.toLocaleString('en-IN')} and cannot be approved.
+              </p>
+            )}
           </div>
 
           {offer.status === 'buyer_accepted' ? (
@@ -257,7 +264,7 @@ export function NegotiationConsoleScreen({
               size="lg"
               className="w-full"
               data-dost-target="negotiation-approve-btn"
-              disabled={!isArtisan}
+              disabled={!isArtisan || !counterMeetsFloor}
               onClick={() => setPinOpen(true)}
             >
               {isArtisan ? (

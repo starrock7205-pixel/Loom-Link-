@@ -34,7 +34,7 @@ test('Pricing Studio 10-step demo flow produces exact Telugu script and targets'
   assert.equal(cues.length, 8);
   assert.equal(
     cues[0].text,
-    'ఇది మీ గద్వాల్ చీర ధరల పేజీ. నేను ప్రతి రూపాయిని వివరిస్తాను.'
+    'ఇది మీ చీర ధరల పేజీ. నేను ప్రతి రూపాయిని వివరిస్తాను.'
   );
   assert.equal(cues[1].targetId, 'pricing-material');
   assert.equal(cues[1].text, 'మీ దారం ఖర్చు ₹3,200.');

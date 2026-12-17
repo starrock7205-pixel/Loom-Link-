@@ -59,7 +59,7 @@ export const LOOM_DOST_DICTIONARY: Record<LanguageCode, DostLocaleBundle> = {
     },
     pricingDemoFlow: {
       welcomeTitle: 'ధరల వివరణ',
-      welcome: 'ఇది మీ గద్వాల్ చీర ధరల పేజీ. నేను ప్రతి రూపాయిని వివరిస్తాను.',
+      welcome: 'ఇది మీ చీర ధరల పేజీ. నేను ప్రతి రూపాయిని వివరిస్తాను.',
       materialTitle: 'దారం ఖర్చు',
       material: (amount) => `మీ దారం ఖర్చు ${amount}.`,
       labourTitle: 'కుటుంబ శ్రమ విలువ',
@@ -215,7 +215,7 @@ export const LOOM_DOST_DICTIONARY: Record<LanguageCode, DostLocaleBundle> = {
     },
     pricingDemoFlow: {
       welcomeTitle: 'ಬೆಲೆ ವಿವರಣೆ',
-      welcome: 'ಇದು ನಿಮ್ಮ ಗದ್ವಾಲ್ ಸೀರೆಯ ಬೆಲೆ ಪುಟ. ನಾನು ಪ್ರತಿ ರೂಪಾಯಿಯನ್ನು ವಿವರಿಸುತ್ತೇನೆ.',
+      welcome: 'ಇದು ನಿಮ್ಮ ಸೀರೆಯ ಬೆಲೆ ಪುಟ. ನಾನು ಪ್ರತಿ ರೂಪಾಯಿಯನ್ನು ವಿವರಿಸುತ್ತೇನೆ.',
       materialTitle: 'ನೂಲಿನ ವೆಚ್ಚ',
       material: (amount) => `ನಿಮ್ಮ ನೂಲಿನ ವೆಚ್ಚ ${amount}.`,
       labourTitle: 'ಕುಟುಂಬದ ಶ್ರಮ',
@@ -353,7 +353,7 @@ export const LOOM_DOST_DICTIONARY: Record<LanguageCode, DostLocaleBundle> = {
     },
     pricingDemoFlow: {
       welcomeTitle: 'कीमत की जानकारी',
-      welcome: 'यह आपकी गदवाल साड़ी की कीमत का पेज है। मैं हर रुपया समझाऊँगा।',
+      welcome: 'यह आपकी साड़ी की कीमत का पेज है। मैं हर रुपया समझाऊँगा।',
       materialTitle: 'धागे का खर्च',
       material: (amount) => `आपके धागे का खर्च ${amount} है।`,
       labourTitle: 'परिवार की मेहनत',
@@ -491,7 +491,7 @@ export const LOOM_DOST_DICTIONARY: Record<LanguageCode, DostLocaleBundle> = {
     },
     pricingDemoFlow: {
       welcomeTitle: 'Price Guide',
-      welcome: 'This is your Gadwal saree pricing page. I will explain every rupee clearly.',
+      welcome: 'This is your saree pricing page. I will explain every rupee clearly.',
       materialTitle: 'Yarn Cost',
       material: (amount) => `Your yarn and zari material cost is ${amount}.`,
       labourTitle: 'Family Loom Labour',

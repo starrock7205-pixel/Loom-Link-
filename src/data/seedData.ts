@@ -7,15 +7,12 @@ import {
   JanAIConsignment,
   JudgeMetrics,
 } from '../types/loomlink';
-
 export const ASSETS = {
-  gadwalSico: '/src/assets/images/gadwal_sico_saree_1795106741166.jpg',
-  narayanpetCotton:
-    '/src/assets/images/narayanpet_cotton_saree_1795106741238.jpg',
-  loomPitloom: '/src/assets/images/weaver_handloom_pitloom_1795106742811.jpg',
-  yarnBill: '/src/assets/images/yarn_bill_document_1795106742098.jpg',
-  lakshmiPortrait:
-    '/src/assets/images/artisan_lakshmi_portrait_1795106742789.jpg',
+  gadwalSico: new URL('../assets/images/gadwal_sico_saree_1795106741166.jpg', import.meta.url).href,
+  narayanpetCotton: new URL('../assets/images/narayanpet_cotton_saree_1795106741238.jpg', import.meta.url).href,
+  loomPitloom: new URL('../assets/images/weaver_handloom_pitloom_1795106742811.jpg', import.meta.url).href,
+  yarnBill: new URL('../assets/images/yarn_bill_document_1795106742098.jpg', import.meta.url).href,
+  lakshmiPortrait: new URL('../assets/images/artisan_lakshmi_portrait_1795106742789.jpg', import.meta.url).href,
 };
 
 export interface ClusterPerson {
@@ -438,7 +435,7 @@ export const GUIDED_DEMO_SCRIPT: DemoScriptStep[] = [
     screen: 'voice',
     speakerLine:
       'Lakshmi Devi speaks in code-mixed Telugu: "Idi Gadwal saree. Cotton body, silk border, zari pallu. Ikkada rendu mandi five days work chesaru. Yarn cost ₹3,200."',
-    actionHint: 'Tap "Simulate Lakshmi Telugu Voice" to run extraction.',
+    actionHint: 'Tap "Gadwal cotton-silk" to run the local voice-to-listing demo.',
   },
   {
     stepNumber: 2,

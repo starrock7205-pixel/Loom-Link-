@@ -22,15 +22,24 @@ export function parseVoiceTranscript(
   const lower = text.toLowerCase();
 
   // Detect cluster / craft
+  const isPochampally =
+    lower.includes('pochampally') ||
+    lower.includes('pocampally') ||
+    lower.includes('pochampalli');
+  const isMangalgiri = lower.includes('mangalgiri');
   const isNarayanpet =
     lower.includes('narayanpet') ||
     lower.includes('నారాయణపేట') ||
     lower.includes('नारायणपेट') ||
     lower.includes('ನಾರಾಯಣಪೇಟೆ');
 
-  const cluster: 'Gadwal' | 'Narayanpet' = isNarayanpet
-    ? 'Narayanpet'
-    : 'Gadwal';
+  const cluster = isPochampally
+    ? 'Pochampally'
+    : isMangalgiri
+      ? 'Mangalgiri'
+      : isNarayanpet
+        ? 'Narayanpet'
+        : 'Gadwal';
 
   const hasCotton =
     lower.includes('cotton') ||
@@ -54,16 +63,20 @@ export function parseVoiceTranscript(
     material = 'Pure handloom cotton with traditional border';
   }
 
-  const craft = isNarayanpet
-    ? 'Narayanpet cotton saree'
-    : hasSilk
-      ? 'Gadwal cotton-silk Sico saree'
-      : 'Gadwal handloom saree';
+  const craft = isPochampally
+    ? 'Pochampally Ikat saree'
+    : isMangalgiri
+      ? 'Mangalgiri cotton saree'
+      : isNarayanpet
+        ? 'Narayanpet cotton saree'
+        : hasSilk
+          ? 'Gadwal cotton-silk Sico saree'
+          : 'Gadwal handloom saree';
 
   // Detect workers (handles English numerals + Telugu "rendu mandi", Hindi "do log", Kannada "ibbaru")
   let workers = isNarayanpet ? 1 : 2;
   const workerMatch = lower.match(
-    /(\d+)\s*(people|workers|persons|mandi|log|jan)/
+    /(\d+)\s*(people|workers?|persons|mandi|log|jan)/
   );
   if (workerMatch) {
     workers = Math.max(1, parseInt(workerMatch[1], 10));
@@ -94,7 +107,7 @@ export function parseVoiceTranscript(
 
   // Detect yarn / material cost
   let yarnCost = isNarayanpet ? 600 : 3200;
-  const costMatch = text.match(/(?:₹|rs\.?|inr|cost)\s*([\d,]+)/i);
+  const costMatch = text.match(/(?:₹|\b(?:rs\.?|inr|cost))\s*₹?\s*([\d,]+)/i);
   if (costMatch) {
     const parsed = parseInt(costMatch[1].replace(/,/g, ''), 10);
     if (!Number.isNaN(parsed) && parsed > 0) {
@@ -105,6 +118,8 @@ export function parseVoiceTranscript(
   const giClaimed =
     lower.includes('gadwal') ||
     lower.includes('narayanpet') ||
+    lower.includes('pochampally') ||
+    lower.includes('mangalgiri') ||
     lower.includes('gi');
 
   const handloomMarkClaimed =

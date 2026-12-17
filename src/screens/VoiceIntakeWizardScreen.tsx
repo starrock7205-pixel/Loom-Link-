@@ -41,6 +41,23 @@ type SimulatedErrorKind =
   | 'gi_blocked'
   | 'low_confidence';
 
+const VOICE_DEMO_PRESETS = [
+  {
+    label: 'Gadwal cotton-silk',
+    transcript: LAKSHMI_DEMO_TRANSCRIPT,
+  },
+  {
+    label: 'Pochampally Ikat',
+    transcript:
+      'Pochampally Ikat saree, cotton silk double ikat, 1 worker 12 days, yarn cost ₹4,800.',
+  },
+  {
+    label: 'Mangalgiri cotton',
+    transcript:
+      'Mangalgiri cotton saree, cotton body and zari border, 2 workers 6 days, yarn cost ₹2,100.',
+  },
+] as const;
+
 interface SpeechRecognitionAlternativeLike {
   transcript: string;
 }
@@ -124,7 +141,7 @@ export function VoiceIntakeWizardScreen({
       3: {
         status: 'warning',
         detail:
-          'GI Gadwal claimed — no GI certificate uploaded yet. Marked PENDING (Zero-Hallucination Rule).',
+          `GI ${parsed.cluster} origin is artisan-reported. No certificate uploaded; kept PENDING (Zero-Hallucination Rule).`,
       },
       4: {
         status: 'done',
@@ -132,20 +149,20 @@ export function VoiceIntakeWizardScreen({
       },
       5: {
         status: 'warning',
-        detail: 'GI eligibility matched to Gadwal cluster; awaiting document proof.',
+        detail: `${parsed.cluster} selected from the spoken description; registry eligibility is not checked in this local demo.`,
       },
       6: {
         status: forceLowConfidence ? 'warning' : 'done',
         detail: forceLowConfidence
           ? 'No comparable listing found. Using cost-based estimate with LOW confidence.'
-          : 'Comparable Gadwal Sico retail rate ₹10,000 [SIMULATED].',
+          : 'No external market-rate lookup. Pricing uses only the local deterministic cost formula.',
       },
       7: {
         status: 'done',
-        detail: `Floor ₹${(
+        detail: `Cost-based floor ₹${(
           parsed.yarnCost +
           parsed.workers * parsed.days * 220
-        ).toLocaleString('en-IN')} · Recommended ₹7,800`,
+        ).toLocaleString('en-IN')} · Deterministic local recommendation`,
       },
       8: {
         status: 'done',
@@ -238,10 +255,10 @@ export function VoiceIntakeWizardScreen({
     }
   };
 
-  const handleSimulateLakshmiVoice = () => {
-    setTranscript(LAKSHMI_DEMO_TRANSCRIPT);
-    setSpeechNotice('Captured Lakshmi Devi Telugu code-mixed audio [SIMULATED].');
-    runAgentTimeline(LAKSHMI_DEMO_TRANSCRIPT);
+  const handleSimulateVoice = (presetTranscript: string) => {
+    setTranscript(presetTranscript);
+    setSpeechNotice('Loaded a one-click local voice-to-listing demo preset.');
+    runAgentTimeline(presetTranscript);
   };
 
   const handleTriggerError = (kind: SimulatedErrorKind) => {
@@ -400,7 +417,7 @@ export function VoiceIntakeWizardScreen({
 
             <div
               data-dost-target="voice-mic-btn"
-              className="grid grid-cols-1 sm:grid-cols-2 gap-3"
+              className="grid grid-cols-1 gap-3"
             >
               <Button
                 variant={isRecording ? 'danger' : 'primary'}
@@ -421,15 +438,21 @@ export function VoiceIntakeWizardScreen({
                 )}
               </Button>
 
-              <Button
-                variant="terracotta"
-                size="lg"
-                onClick={handleSimulateLakshmiVoice}
-                className="w-full"
-              >
-                <AudioLines className="w-5 h-5 shrink-0" />
-                <span>Simulate Lakshmi Telugu Voice</span>
-              </Button>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              {VOICE_DEMO_PRESETS.map((preset) => (
+                <Button
+                  key={preset.label}
+                  variant="terracotta"
+                  size="md"
+                  onClick={() => handleSimulateVoice(preset.transcript)}
+                  className="w-full"
+                >
+                  <AudioLines className="w-4 h-4 shrink-0" />
+                  <span>{preset.label}</span>
+                </Button>
+              ))}
             </div>
 
             {speechNotice && (

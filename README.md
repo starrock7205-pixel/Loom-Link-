@@ -2,9 +2,7 @@
 
 **Voice-first, zero-hallucination agentic commerce for rural Indian handloom weavers.**
 
-[](https://loomlink.ai.studio) [](https://loomlink.ai.studio) [](https://loomlink.ai.studio) [](https://github.com/starrock7205-pixel/Loom-Link-) [](#19-license)
-
-- **Live Prototype:** https://loomlink.ai.studio
+- **Live Prototype:** https://starrock7205-pixel.github.io/Loom-Link-/
 - **GitHub Repository:** https://github.com/starrock7205-pixel/Loom-Link-
 
 ---
@@ -148,27 +146,14 @@ Loom Dost : “₹3,200 is yarn. ₹2,200 is your family’s work. ₹350 is del
 
 | Layer | Technologies |
 | :--- | :--- |
-| **Frontend & Pitch UI** | Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui, Framer Motion, Lucide Icons |
-| **Voice & Agentic Layer** | Vernacular Speech-to-Text / Text-to-Speech, Structured Tool-Calling Agents, Deterministic Pricing Engine |
+| **Frontend & Pitch UI** | React, TypeScript, Vite, Tailwind CSS, Lucide Icons |
+| **Voice & Agentic Layer** | Browser Web Speech API, deterministic client-side workflow and pricing engine |
 | **Trust & Governance** | 4-State Claim-Evidence Matrix, RBAC (Household Handler / JanAI Café / Artisan Voice-PIN) |
-| **Commerce & Deployment** | ONDC-ready catalog schema, Vercel / Cloud deployment |
+| **Commerce & Deployment** | Browser `localStorage`, static GitHub Pages deployment |
 
 ---
 
-## 10. Screenshots & Demo Placeholders
-
-> *Replace the paths below with exported screenshots or GIFs from `https://loomlink.ai.studio` before final submission.*
-
-| Screen | Preview Placeholder |
-| :--- | :--- |
-| **Vernacular Voice Intake & Loom Dost** | `![Loom Dost Voice Intake](./docs/screenshots/loom-dost-intake.png)` |
-| **Claim-Evidence Matrix & Evidence Pack** | `![Claim Evidence Matrix](./docs/screenshots/claim-evidence-matrix.png)` |
-| **Artisan Voice-PIN Approval Screen** | `![Voice PIN Approval](./docs/screenshots/voice-pin-approval.png)` |
-| **End-to-End Walkthrough GIF** | `![LoomLink Demo Walkthrough](./docs/demo/loomlink-walkthrough.gif)` |
-
----
-
-## 11. Local Setup Instructions
+## 10. Local Setup Instructions
 
 ```bash
 # 1. Clone the repository
@@ -178,27 +163,26 @@ cd Loom-Link-
 # 2. Install dependencies
 npm install
 
-# 3. Configure environment variables (if running with live API keys)
-cp .env.example .env.local
-
-# 4. Start the development server
+# 3. Start the development server
 npm run dev
 ```
 
-Open `http://localhost:3000` in your browser.
+Open the local URL printed by Vite. `npm run build` creates the static site in `dist/`.
+No environment variables, API keys, or external server are required.
 
 ---
 
-## 12. Simulated APIs Disclosure
+## 11. Local Demo & Production Rails
 
-To ensure transparent judging during the hackathon prototype phase:
-- **Simulated in Prototype:** ONDC network settlement calls, automated GI Registry API lookups, telecom Voice-PIN SMS/IVR gateway callbacks, and live courier tracking webhooks are currently mocked/simulated in the prototype environment.
-- **Live / Deterministic in Prototype:** Multi-agent state transitions, the 4-state Claim-Evidence Matrix gating logic, deterministic floor-price calculations, RBAC role separation, and Loom Dost multilingual explanations.
-- **No Completed Field Claims:** All unit economics and cluster baselines are **illustrative models** pending validation during the 90-day pilot.
+- The six-agent commerce demo runs deterministically in the browser; products, evidence, pricing, offers, and the order ledger are stored in `localStorage`.
+- Browser-native speech recognition is optional and depends on browser/device support. Text entry and one-click Gadwal, Pochampally, and Mangalgiri presets work without a microphone.
+- GI/certificate status is never fetched from an external registry; claims remain pending until the required demo evidence is attached. Market prices are local illustrative estimates, not live market data.
+- WhatsApp messaging, payments, settlement, registry lookup, courier tracking, and cross-device sync require production server-side APIs and are not implemented in this static demo.
+- All unit economics and cluster baselines are illustrative models pending validation during the 90-day pilot.
 
 ---
 
-## 13. 90-Day Pilot Roadmap
+## 12. 90-Day Pilot Roadmap
 
 > **From Gadwal to a scalable craft-commerce OS.**
 
@@ -210,7 +194,7 @@ To ensure transparent judging during the hackathon prototype phase:
 
 ---
 
-## 14. Business Model
+## 13. Business Model
 
 **Zero upfront fee for artisans. Sustainable value for the cluster.**
 
@@ -224,7 +208,7 @@ To ensure transparent judging during the hackathon prototype phase:
 
 ---
 
-## 15. Target Impact Metrics *(To Be Validated in 90-Day Pilot)*
+## 14. Target Impact Metrics *(To Be Validated in 90-Day Pilot)*
 
 | Metric | Target |
 | :--- | :---: |
@@ -235,16 +219,16 @@ To ensure transparent judging during the hackathon prototype phase:
 
 ---
 
-## 16. Team
+## 15. Team
 
 - **Team Name:** **Ryomen Sukuna**
 - **Hackathon:** Tech4Bharat: GAVS Hackathon 2026
 - **Track:** Theme 07 — Arts, Crafts, Heritage & Talent (Problem Statement 7.1)
-- **Live Prototype:** https://loomlink.ai.studio
+- **Live Prototype:** https://starrock7205-pixel.github.io/Loom-Link-/
 - **Repository:** https://github.com/starrock7205-pixel/Loom-Link-
 
 ---
 
-## 17. License
+## 16. License
 
-This project is licensed under the **MIT License** — see the [LICENSE](https://www.google.com/search?q=./LICENSE) file for details.md…]()
+This project is licensed under the **MIT License** — see the [LICENSE](./LICENSE) file for details.

@@ -61,6 +61,51 @@ const VALID_SCREENS: ScreenId[] = [
   'script',
 ];
 
+const STORAGE_KEY = 'loomlink-demo-v1';
+
+interface PersistedAppState {
+  role: UserRole;
+  language: LanguageCode;
+  isOffline: boolean;
+  products: HandloomProduct[];
+  selectedProductId: string;
+  forceBlockGi: boolean;
+  timeline: AgentTimelineStep[];
+  offers: BuyerOffer[];
+  bulkOrders: BulkOrderRequest[];
+  consignments: JanAIConsignment[];
+  judgeMetrics: JudgeMetrics;
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null;
+}
+
+function readPersistedAppState(): {
+  value: Partial<PersistedAppState>;
+  error: string | null;
+} {
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    if (!saved) return { value: {}, error: null };
+    const parsed: unknown = JSON.parse(saved);
+    if (!isRecord(parsed) || parsed.version !== 1 || !isRecord(parsed.state)) {
+      throw new Error('Unsupported or invalid saved demo data.');
+    }
+
+    return {
+      value: parsed.state as Partial<PersistedAppState>,
+      error: null,
+    };
+  } catch (error) {
+    console.error('Unable to restore the saved LoomLink demo.', error);
+    return {
+      value: {},
+      error: 'Saved demo data could not be restored. New changes will be saved locally.',
+    };
+  }
+}
+
 function resolveInitialScreen(): ScreenId {
   if (typeof window === 'undefined') return 'landing';
   const params = new URLSearchParams(window.location.search);
@@ -75,22 +120,44 @@ function resolveInitialScreen(): ScreenId {
 }
 
 export default function App() {
+  const [storedState] = useState(readPersistedAppState);
+  const [persistenceError, setPersistenceError] = useState(storedState.error);
   const [activeScreen, setActiveScreen] = useState<ScreenId>(resolveInitialScreen);
-  const [role, setRole] = useState<UserRole>('artisan');
-  const [language, setLanguage] = useState<LanguageCode>('te');
-  const [isOffline, setIsOffline] = useState(false);
-
-  const [products, setProducts] = useState<HandloomProduct[]>(createInitialProducts);
-  const [selectedProductId, setSelectedProductId] = useState<string>('prod-gadwal-01');
-  const [forceBlockGi, setForceBlockGi] = useState(false);
-
-  const [timeline, setTimeline] = useState<AgentTimelineStep[]>(INITIAL_AGENT_TIMELINE);
-  const [offers, setOffers] = useState<BuyerOffer[]>(createInitialOffers);
-  const [bulkOrders, setBulkOrders] = useState<BulkOrderRequest[]>(createInitialBulkOrders);
-  const [consignments, setConsignments] = useState<JanAIConsignment[]>(
-    createInitialJanAIConsignments
+  const [role, setRole] = useState<UserRole>(
+    () => storedState.value.role ?? 'artisan'
   );
-  const [judgeMetrics, setJudgeMetrics] = useState<JudgeMetrics>(INITIAL_JUDGE_METRICS);
+  const [language, setLanguage] = useState<LanguageCode>(
+    () => storedState.value.language ?? 'te'
+  );
+  const [isOffline, setIsOffline] = useState(
+    () => storedState.value.isOffline ?? false
+  );
+
+  const [products, setProducts] = useState<HandloomProduct[]>(
+    () => storedState.value.products ?? createInitialProducts()
+  );
+  const [selectedProductId, setSelectedProductId] = useState<string>(
+    () => storedState.value.selectedProductId ?? 'prod-gadwal-01'
+  );
+  const [forceBlockGi, setForceBlockGi] = useState(
+    () => storedState.value.forceBlockGi ?? false
+  );
+
+  const [timeline, setTimeline] = useState<AgentTimelineStep[]>(
+    () => storedState.value.timeline ?? INITIAL_AGENT_TIMELINE
+  );
+  const [offers, setOffers] = useState<BuyerOffer[]>(
+    () => storedState.value.offers ?? createInitialOffers()
+  );
+  const [bulkOrders, setBulkOrders] = useState<BulkOrderRequest[]>(
+    () => storedState.value.bulkOrders ?? createInitialBulkOrders()
+  );
+  const [consignments, setConsignments] = useState<JanAIConsignment[]>(
+    () => storedState.value.consignments ?? createInitialJanAIConsignments()
+  );
+  const [judgeMetrics, setJudgeMetrics] = useState<JudgeMetrics>(
+    () => storedState.value.judgeMetrics ?? INITIAL_JUDGE_METRICS
+  );
 
   const activeProduct =
     products.find((p) => p.id === selectedProductId) ?? products[0];
@@ -99,7 +166,80 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [activeScreen]);
 
+  useEffect(() => {
+    try {
+      const state: PersistedAppState = {
+        role,
+        language,
+        isOffline,
+        products,
+        selectedProductId,
+        forceBlockGi,
+        timeline,
+        offers,
+        bulkOrders,
+        consignments,
+        judgeMetrics,
+      };
+      window.localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({ version: 1, state })
+      );
+      setPersistenceError(null);
+    } catch (error) {
+      console.error('Unable to save the LoomLink demo locally.', error);
+      setPersistenceError(
+        'This browser could not save the demo locally. Your latest changes may not persist.'
+      );
+    }
+  }, [
+    role,
+    language,
+    isOffline,
+    products,
+    selectedProductId,
+    forceBlockGi,
+    timeline,
+    offers,
+    bulkOrders,
+    consignments,
+    judgeMetrics,
+  ]);
+
   const handleApplyParsedDraft = (parsed: ParsedVoiceResult) => {
+    const currentProduct = products.find((prod) => prod.id === 'prod-gadwal-01');
+    if (currentProduct) {
+      const inputs: PricingInputs = {
+        ...currentProduct.pricingInputs,
+        materialCost: parsed.yarnCost,
+        workers: parsed.workers,
+        loomDays: parsed.days,
+        comparableRetailPrice: 0,
+        comparableRetailRange: undefined,
+      };
+      const price = calculateDeterministicPricing(inputs);
+      const offer = evaluateBuyerOffer(
+        Math.max(1, price.artisanFloorPrice - 300),
+        price.artisanFloorPrice,
+        price.recommendedDirectPrice
+      );
+      setOffers((prev) =>
+        prev.map((item) =>
+          item.productId === currentProduct.id
+            ? {
+                ...item,
+                offeredPricePerUnit: Math.max(1, price.artisanFloorPrice - 300),
+                counterOfferPerUnit: offer.recommendedCounter,
+                agentAlert: offer.alertMessage,
+                status: 'counter_drafted',
+                artisanApprovedAt: undefined,
+                buyerAcceptedAt: undefined,
+              }
+            : item
+        )
+      );
+    }
+
     setProducts((prev) =>
       prev.map((prod) => {
         if (prod.id !== 'prod-gadwal-01') return prod;
@@ -108,7 +248,16 @@ export default function App() {
           materialCost: parsed.yarnCost,
           workers: parsed.workers,
           loomDays: parsed.days,
+          comparableRetailPrice: 0,
+          comparableRetailRange: undefined,
         };
+        const clearedEvidence = prod.evidence.map((item) => ({
+          ...item,
+          uploaded: false,
+          uploadedBy: undefined,
+          uploadedByRole: undefined,
+          uploadedAt: undefined,
+        }));
         const updatedClaims = prod.claims.map((c) => {
           if (c.key === 'material') {
             return { ...c, value: parsed.material };
@@ -121,15 +270,33 @@ export default function App() {
               } person-days)`,
             };
           }
+          if (c.key === 'gi_tag') {
+            return { ...c, value: `${parsed.cluster} craft origin` };
+          }
           return c;
         });
         return {
           ...prod,
+          title: `${parsed.craft} — voice intake demo`,
+          cluster: parsed.cluster,
           craftType: parsed.craft,
           materialSummary: parsed.material,
+          status: 'draft',
+          publishedAt: undefined,
+          voicePinApprovedBy: undefined,
+          voicePinApprovedAt: undefined,
+          village:
+            parsed.cluster === 'Pochampally'
+              ? 'Bhoodan Pochampally, Telangana'
+              : parsed.cluster === 'Mangalgiri'
+                ? 'Mangalagiri, Andhra Pradesh'
+                : `Near ${parsed.cluster}, Telangana`,
           pricingInputs: nextInputs,
+          comparableNote:
+            'No external market-rate lookup. Price shown is a deterministic local cost-based demo estimate.',
           confidenceLevel: parsed.confidence,
-          claims: evaluateClaimsWithEvidence(updatedClaims, prod.evidence, forceBlockGi),
+          evidence: clearedEvidence,
+          claims: evaluateClaimsWithEvidence(updatedClaims, clearedEvidence, forceBlockGi),
         };
       })
     );
@@ -274,6 +441,7 @@ export default function App() {
 
   const handleSimulateBuyerAccept = (offerId: string) => {
     const target = offers.find((o) => o.id === offerId);
+    const targetProduct = products.find((p) => p.id === target?.productId);
     setOffers((prev) =>
       prev.map((o) =>
         o.id === offerId
@@ -285,12 +453,13 @@ export default function App() {
           : o
       )
     );
-    if (target) {
+    if (target && targetProduct) {
       setConsignments((prev) =>
         prev.map((c) =>
           c.productId === target.productId
             ? {
                 ...c,
+                productTitle: `${targetProduct.craftType} (${target.quantity} Units)`,
                 agreedPricePerUnit: target.counterOfferPerUnit,
                 quantity: target.quantity,
                 updatedAt: 'Buyer accepted — ready for JanAI QC',
@@ -581,6 +750,14 @@ export default function App() {
         }}
         onLanguageChange={setLanguage}
       />
+      {persistenceError && (
+        <p
+          role="status"
+          className="fixed bottom-16 md:bottom-4 right-4 z-50 max-w-sm rounded-xl border border-[#9A5B13]/30 bg-[#FEF4E6] px-4 py-3 text-xs font-medium text-[#5D3609] shadow-lg"
+        >
+          {persistenceError}
+        </p>
+      )}
     </AppShell>
   );
 }
